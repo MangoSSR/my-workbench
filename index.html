@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>李颖的工作台 · 假睫毛外贸业务系统</title>
+  <meta name="description" content="假睫毛及周边产品 B2B 外贸业务工作台">
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 图标库 ============ -->
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2-2.8 2.3-2.8 4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2c0 4-2 7-5 9M6 9c1 3 3 5 6 6"/><path d="M13 21l4-9 4 9M14.5 17h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="M3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 12 21 3 12V3h9l8 8a2 2 0 0 1 0 2Z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ============ 左侧导航 ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LY</div>
+      <div class="brand-text">
+        <strong>李颖的工作台</strong>
+        <span>假睫毛外贸业务系统</span>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="主导航">
+      <div class="nav-group">
+        <div class="nav-label">总览</div>
+        <button class="nav-item active" data-page="dashboard">
+          <svg class="ico"><use href="#i-grid"/></svg><span>工作台首页</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">核心业务工作区</div>
+        <button class="nav-item" data-page="customers">
+          <svg class="ico"><use href="#i-users"/></svg><span>客户分层跟进</span>
+          <span class="nav-badge">4</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <svg class="ico"><use href="#i-clipboard"/></svg><span>询盘 &amp; 订单台账</span>
+          <span class="nav-badge">6</span>
+        </button>
+        <button class="nav-item" data-page="qa">
+          <svg class="ico"><use href="#i-help"/></svg><span>外贸实操答疑</span>
+        </button>
+        <button class="nav-item" data-page="timezone">
+          <svg class="ico"><use href="#i-globe"/></svg><span>全球时区时钟</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">计划与复盘</div>
+        <button class="nav-item" data-page="schedule">
+          <svg class="ico"><use href="#i-calendar"/></svg><span>日程计划管理</span>
+        </button>
+        <button class="nav-item" data-page="analytics">
+          <svg class="ico"><use href="#i-chart"/></svg><span>业务数据统计复盘</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="side-action" id="openTranslateBtn">
+        <svg class="ico"><use href="#i-translate"/></svg>
+        <span>英 / 法 / 德 / 西 翻译</span>
+        <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="side-action" id="openDataBtn" style="margin-top:8px">
+        <svg class="ico"><use href="#i-clipboard"/></svg>
+        <span>数据管理 / 磁盘同步</span>
+        <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+      </button>
+      <div class="local-status" id="localStatus">
+        <span class="status-dot"></span>
+        <span>数据保存在本机 · 待授权磁盘目录</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区域 ============ -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="展开导航">
+          <svg class="ico"><use href="#i-menu"/></svg>
+        </button>
+        <div>
+          <div class="topbar-title" id="pageTitle">工作台首页</div>
+          <div class="topbar-sub" id="pageSub">假睫毛及周边产品 · B2B 外贸业务</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-chip" id="todayChip">—</div>
+        <div class="avatar" title="李颖">LY</div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ========== ① 工作台首页 ========== -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">下午好，李颖</h1>
+            <p class="page-desc">这是今天的外贸业务概览 · <span class="demo-tag demo-hint" style="display:none">含演示数据</span></p>
+          </div>
+          <button class="btn btn-dark" data-goto="schedule">
+            <svg class="ico"><use href="#i-plus"/></svg> 新建待办
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">今日待办</div>
+            <div class="kpi-value">8<span class="kpi-unit">项</span></div>
+            <div class="kpi-foot">3 项已完成 · 5 项待处理</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">新增询盘</div>
+            <div class="kpi-value">6<span class="kpi-unit">条</span></div>
+            <div class="kpi-foot">较昨日 +2 条</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">意向客户</div>
+            <div class="kpi-value">12<span class="kpi-unit">位</span></div>
+            <div class="kpi-foot">洽谈中 · 待跟进</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">本月回款</div>
+            <div class="kpi-value">$</div>
+            <div class="kpi-foot">USD · 数据占位示例</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>今日待办清单</h2>
+              <button class="link-btn" data-goto="schedule">查看全部 <svg class="ico ico-sm"><use href="#i-arrow"/></svg></button>
+            </div>
+            <ul class="todo-preview" id="todoPreview">
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="todo-main"><strong>回复法国客户 Léa 的报价确认</strong><em>客户跟进 · 意向洽谈客户</em></div><span class="pill pill-outline">今天</span></li>
+              <li><label class="check"><input type="checkbox" checked><span></span></label><div class="todo-main done"><strong>寄送样品给德国客户 Hans</strong><em>样品跟进 · 已出单</em></div><span class="pill pill-solid">已完成</span></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="todo-main"><strong>催收订单 #LY-2408 尾款</strong><em>催尾款 · 成交老客户</em></div><span class="pill pill-warn">逾期 2 天</span></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="todo-main"><strong>唤醒沉睡客户 Maria 并推送新品</strong><em>老客唤醒 · 沉睡客户</em></div><span class="pill pill-outline">今天</span></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="todo-main"><strong>同步物流进度给西班牙客户</strong><em>物流提醒 · 待出货</em></div><span class="pill pill-outline">今天</span></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>本月接单收益</h2>
+              <button class="link-btn" data-goto="analytics">收益看板 <svg class="ico ico-sm"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="revenue-mini">
+              <div class="revenue-target">
+                <div class="rev-label">月度回款目标</div>
+                <div class="rev-num" id="revTarget">$ 目标待设置</div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:62%"></div></div>
+              <div class="progress-meta"><span>已完成 62%</span><span>目标进度占位</span></div>
+            </div>
+            <div class="mini-stats">
+              <div><span>本月订单</span><strong>—</strong></div>
+              <div><span>预估利润</span><strong>—</strong></div>
+              <div><span>回款金额</span><strong>—</strong></div>
+            </div>
+            <div class="hint-box">在「日程计划」设置周 / 月目标后，此处自动拆解进度。</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>订单状态速览</h2><button class="link-btn" data-goto="orders">进入台账 <svg class="ico ico-sm"><use href="#i-arrow"/></svg></button></div>
+          <div class="status-strip">
+            <div><strong>新询盘</strong><span>6</span></div>
+            <div><strong>待报价</strong><span>4</span></div>
+            <div><strong>洽谈订单</strong><span>3</span></div>
+            <div><strong>排产生产</strong><span>2</span></div>
+            <div><strong>待出货</strong><span>5</span></div>
+            <div><strong>已完结归档</strong><span>18</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ② 客户分层跟进管理 ========== -->
+      <section class="page" id="page-customers">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">客户分层跟进管理</h1>
+            <p class="page-desc">客户资料由你自行录入 / Excel 导入 · <span class="demo-tag demo-hint" style="display:none">含演示数据</span></p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-outline" data-action="importCustomers"><svg class="ico"><use href="#i-upload"/></svg> Excel 导入</button>
+            <button class="btn btn-dark" data-action="newCustomer"><svg class="ico"><use href="#i-plus"/></svg> 新增客户</button>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <button class="tier-card active" data-tier="新潜在客户"><span>新潜在客户</span><strong>28</strong><em>待首次触达</em></button>
+          <button class="tier-card" data-tier="意向洽谈客户"><span>意向洽谈客户</span><strong>12</strong><em>报价 / 样品中</em></button>
+          <button class="tier-card" data-tier="成交老客户"><span>成交老客户</span><strong>16</strong><em>复购与维护</em></button>
+          <button class="tier-card" data-tier="沉睡客户"><span>沉睡客户</span><strong>9</strong><em>待唤醒</em></button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <div class="search-box"><svg class="ico"><use href="#i-search"/></svg><input type="text" placeholder="搜索客户名称 / 国家 / 联系人"></div>
+              <select class="select-sm" aria-label="标签筛选"><option>全部标签</option><option>高优先级</option><option>批发商</option><option>需样品</option></select>
+            </div>
+            <div class="toolbar-right">
+              <button class="text-action"><svg class="ico ico-sm"><use href="#i-tag"/></svg> 标签管理</button>
+              <button class="text-action"><svg class="ico ico-sm"><use href="#i-edit"/></svg> 批量编辑</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th class="col-check"><input type="checkbox" aria-label="全选"></th>
+                <th>客户名称</th><th>国家</th><th>联系人</th><th>邮箱</th>
+                <th>客户标签</th><th>最近沟通</th><th>下次回访</th><th>状态</th><th class="col-op">操作</th>
+              </tr></thead>
+              <tbody id="customerBody">
+                <tr><td><input type="checkbox"></td><td><strong>Léa Beauty SARL</strong></td><td>法国</td><td>Léa Martin</td><td>lea@example.com</td><td><span class="tag">高优先级</span><span class="tag">批发商</span></td><td>2026-12-03</td><td>2026-12-05</td><td><span class="badge badge-gray">意向洽谈客户</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Hans Cosmetics GmbH</strong></td><td>德国</td><td>Hans Weber</td><td>hans@example.com</td><td><span class="tag">需样品</span></td><td>2026-12-02</td><td>2026-12-06</td><td><span class="badge badge-gray">意向洽谈客户</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Maria Lashes SL</strong></td><td>西班牙</td><td>Maria Ruiz</td><td>maria@example.com</td><td><span class="tag">批发商</span></td><td>2026-11-28</td><td>2026-12-07</td><td><span class="badge badge-dark">成交老客户</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Emma Beauty Ltd</strong></td><td>英国</td><td>Emma Clark</td><td>emma@example.com</td><td><span class="tag">待报价</span></td><td>2026-11-25</td><td>2026-12-08</td><td><span class="badge badge-gray">沉睡客户</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><input type="checkbox"></td><td><strong>Sofia Lash Studio</strong></td><td>意大利</td><td>Sofia Rossi</td><td>sofia@example.com</td><td><span class="tag">高优先级</span></td><td>2026-12-04</td><td>2026-12-05</td><td><span class="badge badge-light">新潜在客户</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span>共 5 条演示记录 · 实际数据由你导入</span><div class="pager"><button disabled>上一页</button><button class="on">1</button><button>2</button><button>下一页</button></div></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>客户跟进待办</h2><span class="head-note">自动生成 · 可手动增删</span></div>
+            <div class="todo-groups">
+              <div class="todo-group">
+                <div class="todo-group-title">每日回访 <span class="count">4</span></div>
+                <div class="todo-line"><label class="check"><input type="checkbox"><span></span></label><span>Léa Beauty SARL · 确认报价细节</span><button class="mini-link" data-goto="customers">查看</button></div>
+                <div class="todo-line"><label class="check"><input type="checkbox"><span></span></label><span>Sofia Lash Studio · 首次触达</span><button class="mini-link" data-goto="customers">查看</button></div>
+              </div>
+              <div class="todo-group">
+                <div class="todo-group-title">催尾款 <span class="count">2</span></div>
+                <div class="todo-line"><label class="check"><input type="checkbox"><span></span></label><span>Maria Lashes SL · 订单 #LY-2408</span><button class="mini-link" data-goto="orders">查看</button></div>
+              </div>
+              <div class="todo-group">
+                <div class="todo-group-title">样品跟进 <span class="count">3</span></div>
+                <div class="todo-line"><label class="check"><input type="checkbox"><span></span></label><span>Hans Cosmetics GmbH · 已寄出待签收</span><button class="mini-link" data-goto="orders">查看</button></div>
+              </div>
+              <div class="todo-group">
+                <div class="todo-group-title">老客唤醒 <span class="count">2</span></div>
+                <div class="todo-line"><label class="check"><input type="checkbox"><span></span></label><span>Emma Beauty Ltd · 30 天未互动</span><button class="mini-link" data-goto="customers">查看</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>自定义客户标签</h2><button class="link-btn" data-action="newTag"><svg class="ico ico-sm"><use href="#i-plus"/></svg> 新增标签</button></div>
+            <p class="panel-note">标签可自由命名，用于筛选客户与生成跟进待办。</p>
+            <div class="tag-manage">
+              <span class="tag-manage-item">高优先级 <button title="删除标签">×</button></span>
+              <span class="tag-manage-item">批发商 <button title="删除标签">×</button></span>
+              <span class="tag-manage-item">需样品 <button title="删除标签">×</button></span>
+              <span class="tag-manage-item">待报价 <button title="删除标签">×</button></span>
+              <span class="tag-manage-item">展会客户 <button title="删除标签">×</button></span>
+              <span class="tag-add">+ 添加</span>
+            </div>
+            <div class="sub-block">
+              <div class="sub-title">沟通 / 询盘 / 报价 / 样品记录</div>
+              <p class="panel-note">点击客户行的「查看档案」即可展开该客户的完整记录时间线。</p>
+              <button class="btn btn-outline btn-sm">查看客户档案时间线</button>
+            </div>
+            <div class="hint-box">侧边常驻翻译工具的记录会自动绑定到这里对应的客户档案。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ③ 询盘 & 订单全流程台账 ========== -->
+      <section class="page" id="page-orders">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">询盘 &amp; 订单全流程台账</h1>
+            <p class="page-desc">从新询盘到完结归档 · 全节点可编辑、单条可删除 · <span class="demo-tag demo-hint" style="display:none">含演示数据</span></p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-outline" data-action="exportData"><svg class="ico"><use href="#i-upload"/></svg> 导入 / 导出</button>
+            <button class="btn btn-dark" data-action="newOrder"><svg class="ico"><use href="#i-plus"/></svg> 新增条目</button>
+          </div>
+        </div>
+
+        <div class="stage-tabs" id="orderTabs">
+          <button class="stage-tab active" data-stage="新询盘">新询盘 <span>6</span></button>
+          <button class="stage-tab" data-stage="待报价">待报价 <span>4</span></button>
+          <button class="stage-tab" data-stage="洽谈订单">洽谈订单 <span>3</span></button>
+          <button class="stage-tab" data-stage="排产生产">排产生产 <span>2</span></button>
+          <button class="stage-tab" data-stage="待出货">待出货 <span>5</span></button>
+          <button class="stage-tab" data-stage="已完结归档">已完结归档 <span>18</span></button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table table-wide">
+              <thead><tr>
+                <th>订单/询盘号</th><th>客户</th><th>产品</th><th>金额</th>
+                <th>付款进度</th><th>货期</th><th>货代 / 物流</th><th>报关资料</th>
+                <th>物流单号</th><th>当前节点</th><th class="col-op">操作</th>
+              </tr></thead>
+              <tbody id="orderBody">
+                <tr><td><strong>LY-INQ-2401</strong></td><td>Léa Beauty SARL</td><td>3D 假睫毛 · 混合款</td><td>$ 待报价</td><td><div class="pay-bar"><i style="width:0%"></i></div><small>0%</small></td><td>—</td><td>—</td><td><span class="dot-tag gray">未开始</span></td><td>—</td><td><span class="badge badge-light">新询盘</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><strong>LY-ORD-2408</strong></td><td>Maria Lashes SL</td><td>磁吸假睫毛套装</td><td>$ 12,600</td><td><div class="pay-bar"><i style="width:70%"></i></div><small>70% · 待尾款</small></td><td>2026-12-18</td><td>马士基 · 海运</td><td><span class="dot-tag green">已备齐</span></td><td>MAEU1234567</td><td><span class="badge badge-dark">排产生产</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><strong>LY-ORD-2405</strong></td><td>Hans Cosmetics GmbH</td><td>自然款假睫毛 · 10 盒装</td><td>$ 8,400</td><td><div class="pay-bar"><i style="width:100%"></i></div><small>100% · 已结清</small></td><td>2026-12-10</td><td>DHL · 空运</td><td><span class="dot-tag green">已备齐</span></td><td>JD0145698721</td><td><span class="badge badge-gray">待出货</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><strong>LY-ORD-2399</strong></td><td>Emma Beauty Ltd</td><td>睫毛胶水 · 周边工具</td><td>$ 5,200</td><td><div class="pay-bar"><i style="width:30%"></i></div><small>30% · 定金</small></td><td>2026-12-22</td><td>待指定</td><td><span class="dot-tag gray">待补单据</span></td><td>—</td><td><span class="badge badge-gray">洽谈订单</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td><strong>LY-ORD-2380</strong></td><td>Sofia Lash Studio</td><td>彩色纤维假睫毛</td><td>$ 3,900</td><td><div class="pay-bar"><i style="width:100%"></i></div><small>100% · 已结清</small></td><td>2026-11-28</td><td>中远海运 · 海运</td><td><span class="dot-tag green">已归档</span></td><td>COSU6123456</td><td><span class="badge badge-light">已完结归档</span></td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span>共 38 条演示记录 · 支持单条编辑 / 删除</span><div class="pager"><button disabled>上一页</button><button class="on">1</button><button>2</button><button>下一页</button></div></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>物流追踪</h2><span class="head-note">录入单号后自动追踪海运 / 空运轨迹</span></div>
+            <div class="track-box">
+              <div class="track-head"><div><strong>MAEU1234567</strong><span>Maria Lashes SL · 海运</span></div><span class="badge badge-dark">运输中</span></div>
+              <ol class="track-steps">
+                <li class="done"><i></i><div><strong>已装箱</strong><span>2026-12-01 · 深圳仓库</span></div></li>
+                <li class="done"><i></i><div><strong>已报关放行</strong><span>2026-12-02 · 盐田港</span></div></li>
+                <li class="current"><i></i><div><strong>海运途中</strong><span>预计 2026-12-16 到港</span></div></li>
+                <li><i></i><div><strong>目的港清关</strong><span>待更新</span></div></li>
+                <li><i></i><div><strong>客户签收</strong><span>待更新</span></div></li>
+              </ol>
+            </div>
+            <div class="track-actions">
+              <button class="btn btn-outline btn-sm" data-action="trackOrder"><svg class="ico ico-sm"><use href="#i-plus"/></svg> 录入物流单号</button>
+              <button class="btn btn-outline btn-sm">手动刷新轨迹</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>物流同步提醒</h2><span class="head-note">定时提醒同步给客户</span></div>
+            <div class="remind-list">
+              <div class="remind-item"><span class="remind-icon"><svg class="ico"><use href="#i-alert"/></svg></span><div><strong>待同步：LY-ORD-2408</strong><p>货物已开船，请发送船期信息给客户</p><small>提醒时间：每周一 09:00</small></div></div>
+              <div class="remind-item"><span class="remind-icon"><svg class="ico"><use href="#i-alert"/></svg></span><div><strong>待同步：JD0145698721</strong><p>空运已出运，请同步运单号给客户</p><small>提醒时间：每周三 09:00</small></div></div>
+            </div>
+            <div class="hint-box">物流节点更新后自动归档到对应订单，并生成一条客户同步待办。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ④ 外贸实操答疑专区 ========== -->
+      <section class="page" id="page-qa">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">外贸实操答疑专区</h1>
+            <p class="page-desc">报价核算 / HS 编码 / 报关资料 / 议价谈判 / 尾款催收 / 客诉处理</p>
+          </div>
+        </div>
+
+        <div class="qa-topics">
+          <button class="qa-topic active"><svg class="ico"><use href="#i-chart"/></svg><span>报价核算</span></button>
+          <button class="qa-topic"><svg class="ico"><use href="#i-clipboard"/></svg><span>HS 编码查询</span></button>
+          <button class="qa-topic"><svg class="ico"><use href="#i-package"/></svg><span>报关资料</span></button>
+          <button class="qa-topic"><svg class="ico"><use href="#i-users"/></svg><span>议价谈判</span></button>
+          <button class="qa-topic"><svg class="ico"><use href="#i-mail"/></svg><span>尾款催收</span></button>
+          <button class="qa-topic"><svg class="ico"><use href="#i-help"/></svg><span>客诉处理</span></button>
+        </div>
+
+        <div class="panel qa-panel">
+          <div class="qa-head"><div class="qa-avatar">AI</div><div><strong>外贸实操助手</strong><span>输出可直接落地的操作方案</span></div></div>
+          <div class="qa-thread" id="qaThread">
+            <div class="msg assistant">
+              <p>你好，我是你的外贸实操助手。可以问我任何假睫毛外贸业务中的具体问题，我会给出可直接执行的步骤与话术。</p>
+              <div class="msg-suggest">
+                <button>假睫毛出口的 HS 编码怎么归类？</button>
+                <button>客户压价 15%，如何有礼有节地谈？</button>
+                <button>尾款拖了 20 天，催收邮件怎么写？</button>
+              </div>
+            </div>
+          </div>
+          <div class="qa-input-row">
+            <input type="text" id="qaInput" placeholder="输入你的外贸问题，例如：如何核算含运费的 FOB 报价？">
+            <button class="btn btn-dark" data-action="qaSend">发送</button>
+          </div>
+          <div class="hint-box">当前为界面预览；实际问答能力在下一阶段接入。</div>
+        </div>
+      </section>
+
+      <!-- ========== 全球时区时钟 ========== -->
+      <section class="page" id="page-timezone">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">全球时区时钟</h1>
+            <p class="page-desc">实时掌握客户当地时间 · 避免在非工作时间打扰 · 自动处理夏令时</p>
+          </div>
+          <div class="base-time-chip">
+            <span><svg class="ico ico-sm"><use href="#i-clock"/></svg> 基准 · 北京时间</span>
+            <strong id="baseClock">--:--:--</strong>
+          </div>
+        </div>
+
+        <div class="tz-summary">
+          <div class="tz-summary-item">
+            <span>当前北京时间</span>
+            <strong id="summaryBase">--:--</strong>
+            <em id="summaryBaseDate">—</em>
+          </div>
+          <div class="tz-summary-item">
+            <span>客户处于工作时间</span>
+            <strong id="summaryWork">—</strong>
+            <em>当地 09:00 – 18:00</em>
+          </div>
+          <div class="tz-summary-item">
+            <span>覆盖市场</span>
+            <strong>9 <small>个时区</small></strong>
+            <em>欧洲 · 北美 · 中东 · 亚太</em>
+          </div>
+        </div>
+
+        <div class="tz-grid" id="tzGrid">
+          <!-- 由 app.js 实时渲染 -->
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>现在适合联系谁</h2><span class="head-note">当地时间 09:00–18:00</span></div>
+            <div class="contact-now" id="contactNow"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>客户最佳联系时段</h2><span class="head-note">已换算为北京时间</span></div>
+            <div class="best-window" id="bestWindow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ⑤ 日程计划管理 ========== -->
+      <section class="page" id="page-schedule">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">日程计划管理</h1>
+            <p class="page-desc">每日待办自动顺延 · 周 / 月目标自动拆解到每天</p>
+          </div>
+          <button class="btn btn-dark"><svg class="ico"><use href="#i-plus"/></svg> 新增待办</button>
+        </div>
+
+        <div class="two-col ratio-6-4">
+          <div class="panel">
+            <div class="panel-head"><h2>每日外贸工作待办</h2><span class="head-note">未办结自动顺延至次日</span></div>
+            <div class="date-row">
+              <button class="date-nav">‹</button>
+              <strong id="scheduleDate">—</strong>
+              <button class="date-nav">›</button>
+              <span class="date-progress">已完成 3 / 8</span>
+            </div>
+            <ul class="task-list" id="taskList">
+              <li><label class="check"><input type="checkbox" checked><span></span></label><div class="task-main done"><strong>整理今日新增询盘并录入台账</strong><em>客户开发 · 08:30</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+              <li><label class="check"><input type="checkbox" checked><span></span></label><div class="task-main done"><strong>回复 3 封客户报价邮件</strong><em>报价 · 10:00</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+              <li><label class="check"><input type="checkbox" checked><span></span></label><div class="task-main done"><strong>确认 LY-ORD-2405 出货单据</strong><em>出货 · 11:30</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="task-main"><strong>跟进法国客户样品反馈</strong><em>客户跟进 · 14:00</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="task-main"><strong>催收 LY-ORD-2408 尾款</strong><em>回款 · 15:00</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+              <li><label class="check"><input type="checkbox"><span></span></label><div class="task-main"><strong>更新每日业务台账</strong><em>复盘 · 17:30</em></div><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></li>
+            </ul>
+            <div class="add-task-row"><svg class="ico ico-sm"><use href="#i-plus"/></svg><input type="text" id="newTaskInput" placeholder="输入新待办，回车添加"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>业绩目标拆解</h2><button class="link-btn" data-action="editGoals"><svg class="ico ico-sm"><use href="#i-edit"/></svg> 设置目标</button></div>
+            <div class="goal-tabs"><button class="active">本周目标</button><button>本月目标</button></div>
+            <div class="goal-list">
+              <div class="goal-item"><div class="goal-top"><span>开发客户数</span><strong>12 / 20 位</strong></div><div class="progress-track"><div class="progress-fill" style="width:60%"></div></div><small>每日拆解：约 3 位</small></div>
+              <div class="goal-item"><div class="goal-top"><span>询盘量</span><strong>18 / 30 条</strong></div><div class="progress-track"><div class="progress-fill" style="width:60%"></div></div><small>每日拆解：约 4 条</small></div>
+              <div class="goal-item"><div class="goal-top"><span>成交总额</span><strong>$ — / 目标待设置</strong></div><div class="progress-track"><div class="progress-fill" style="width:45%"></div></div><small>每日拆解：按目标自动计算</small></div>
+              <div class="goal-item"><div class="goal-top"><span>回款额度</span><strong>$ — / 目标待设置</strong></div><div class="progress-track"><div class="progress-fill" style="width:38%"></div></div><small>每日拆解：按目标自动计算</small></div>
+            </div>
+            <div class="hint-box">目标数值由你自定义；系统按周期自动拆解为每日任务量。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ⑥ 业务数据统计复盘 ========== -->
+      <section class="page" id="page-analytics">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">业务数据统计复盘</h1>
+            <p class="page-desc">每日业务台账 + 月度薅美刀收益看板 · <span class="demo-tag demo-hint" style="display:none">含演示数据</span></p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-outline danger-outline" data-action="clearLedger"><svg class="ico"><use href="#i-trash"/></svg> 清空历史记录</button>
+            <button class="btn btn-dark" data-action="newLedger"><svg class="ico"><use href="#i-plus"/></svg> 新增台账</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>每日业务台账</h2><span class="head-note">全程开放编辑 / 单条删除 / 清空历史</span></div>
+          <div class="table-wrap">
+            <table class="data-table table-wide">
+              <thead><tr>
+                <th>日期</th><th>新增询盘</th><th>意向客户</th><th>报价次数</th>
+                <th>成交额 (USD)</th><th>回款金额 (USD)</th><th>供应商名称</th><th class="col-op">操作</th>
+              </tr></thead>
+              <tbody id="ledgerBody">
+                <tr><td>2026-12-04</td><td>6</td><td>3</td><td>4</td><td>12,600</td><td>8,400</td><td>东莞某睫毛制品厂</td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td>2026-12-03</td><td>4</td><td>2</td><td>5</td><td>8,400</td><td>5,200</td><td>青岛某睫毛有限公司</td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td>2026-12-02</td><td>5</td><td>4</td><td>3</td><td>5,200</td><td>3,900</td><td>东莞某睫毛制品厂</td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+                <tr><td>2026-12-01</td><td>3</td><td>1</td><td>6</td><td>3,900</td><td>12,600</td><td>义乌某包装材料商行</td><td class="op-cell"><button class="icon-btn" title="编辑"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button><button class="icon-btn danger" title="删除"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span>共 4 条演示记录</span><div class="pager"><button disabled>上一页</button><button class="on">1</button><button>2</button><button>下一页</button></div></div>
+        </div>
+
+        <div class="panel revenue-panel">
+          <div class="panel-head"><h2>月度薅美刀收益看板</h2><span class="head-note">2026 年 12 月 · 自动统计</span></div>
+          <div class="revenue-grid">
+            <div class="rev-card">
+              <div class="rev-card-label">总回款</div>
+              <div class="rev-card-value">$ 30,100</div>
+              <div class="rev-card-foot">USD · 本月累计</div>
+            </div>
+            <div class="rev-card">
+              <div class="rev-card-label">预估利润</div>
+              <div class="rev-card-value">$ 9,030</div>
+              <div class="rev-card-foot">利润率 30% · 占位</div>
+            </div>
+            <div class="rev-card">
+              <div class="rev-card-label">订单总量</div>
+              <div class="rev-card-value">9 <span class="kpi-unit">单</span></div>
+              <div class="rev-card-foot">本月已成交</div>
+            </div>
+          </div>
+          <div class="goal-progress-section">
+            <div class="goal-top"><span>接单收益进度</span><strong>$ 30,100 / $ 50,000</strong></div>
+            <div class="progress-track lg"><div class="progress-fill" style="width:60%"></div></div>
+            <div class="progress-meta"><span>已完成 60.2%</span><span>目标 $ 50,000 · 可在日程计划修改</span></div>
+          </div>
+          <div class="hint-box">收益数据由每日业务台账自动汇总，无需重复录入。</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ 右侧常驻翻译工具 ============ -->
+  <aside class="translate-panel" id="translatePanel" aria-label="翻译工具">
+    <div class="tp-head">
+      <div><svg class="ico"><use href="#i-translate"/></svg><strong>多语言翻译</strong></div>
+      <button class="icon-btn" id="closeTranslateBtn" aria-label="收起翻译面板"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="tp-body">
+      <div class="tp-lang-row">
+        <select class="tp-select" aria-label="源语言"><option>英语 EN</option><option>法语 FR</option><option>德语 DE</option><option>西班牙语 ES</option></select>
+        <button class="swap-btn" title="互换语言">⇄</button>
+        <select class="tp-select" aria-label="目标语言"><option>中文 ZH</option><option>英语 EN</option><option>法语 FR</option><option>德语 DE</option><option>西班牙语 ES</option></select>
+      </div>
+
+      <textarea class="tp-input" id="tpInput" placeholder="输入要翻译的内容，例如客户邮件…"></textarea>
+      <button class="btn btn-dark tp-translate-btn" data-action="doTranslate">翻译</button>
+      <div class="tp-output">
+        <div class="tp-output-label">译文</div>
+        <p id="tpOutputText">翻译结果将在此显示。</p>
+      </div>
+
+      <div class="tp-bind">
+        <label>绑定客户档案</label>
+        <select class="tp-select" id="tpBind"><option>不绑定客户</option><option>Léa Beauty SARL · 法国</option><option>Hans Cosmetics GmbH · 德国</option><option>Maria Lashes SL · 西班牙</option></select>
+      </div>
+
+      <div class="tp-history">
+        <div class="tp-history-head"><strong>翻译记录</strong><span>自动绑定客户留存</span></div>
+        <div class="tp-history-item">
+          <div class="th-top"><span class="badge badge-light">EN → ZH</span><small>12-04 10:22</small></div>
+          <p>“Please send us your latest quotation for 3D lashes.”</p>
+          <div class="th-bottom"><span>请发送 3D 假睫毛的最新报价。</span></div>
+          <div class="th-bind">绑定：Léa Beauty SARL</div>
+        </div>
+        <div class="tp-history-item">
+          <div class="th-top"><span class="badge badge-light">DE → ZH</span><small>12-03 16:40</small></div>
+          <p>“Wir möchten eine Probe bestellen.”</p>
+          <div class="th-bottom"><span>我们想订购一份样品。</span></div>
+          <div class="th-bind">绑定：Hans Cosmetics GmbH</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle">标题</h3><button class="icon-btn" id="modalClose" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="store.js"></script>
+<script src="knowledge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "李颖的工作台 · 假睫毛外贸业务系统",
+  "short_name": "李颖的工作台",
+  "description": "假睫毛及周边产品 B2B 外贸业务工作台，仅保留外贸工作内容。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F6F6",
+  "theme_color": "#1A1A1A",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
