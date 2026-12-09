@@ -1,11 +1,9 @@
-/* 李颖的工作台 · PWA 离线缓存（外观阶段骨架） */
-var CACHE_NAME = 'liying-workbench-v4';
+/* 李颖的世界时钟 · PWA 离线缓存（精简版 v2） */
+var CACHE_NAME = 'liying-worldclock-v2';
 var CACHE_ASSETS = [
   './',
   './index.html',
   './style.css',
-  './store.js',
-  './knowledge.js',
   './app.js',
   './manifest.json',
   './icon.svg'

@@ -1,7 +1,7 @@
 {
-  "name": "李颖的工作台 · 假睫毛外贸业务系统",
-  "short_name": "李颖的工作台",
-  "description": "假睫毛及周边产品 B2B 外贸业务工作台，仅保留外贸工作内容。",
+  "name": "李颖的世界时钟 · 假睫毛外贸",
+  "short_name": "世界时钟",
+  "description": "外贸客户市场世界时钟：具体国家、工作时间、北京时间换算窗口，自动夏令时，纯本地运行。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
