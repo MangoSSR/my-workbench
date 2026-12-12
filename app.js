@@ -1,14 +1,16 @@
 /* ============================================================
-   李颖的世界时钟 · 主程序（v2.1）
-   - 页面1 全球市场时钟：23 国 + 工作时间 + 北京时间换算
-   - 页面2 区号查国家：E.164 国际电话区号 → 国家/地区即时查询
-   - 无外部 API、无密钥、无数据上传，纯本地实时计算
+   李颖的世界时钟 · 主程序（v2.3）
+   - 页面1 全球市场时钟：23 国 + 工作时间 + 北京时间换算（纯本地）
+   - 页面2 区号查国家：E.164 国际电话区号 → 国家/地区即时查询（纯本地）
+   - 页面3 在线翻译：输入即译（700ms 防抖），公共免费接口 + 本地短语表，无密钥、无数据留存
+   - 时钟与区号页不联网；仅翻译页按用户实际输入才发送文本
    ============================================================ */
 (function () {
   'use strict';
 
   function $(sel, root) { return (root || document).querySelector(sel); }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  /* formatToParts 返回的是字符串（如 "03"），先转数字再补零，否则 "03"<10 会再补一个 0 变成 "003" */
+  function pad(n) { n = parseInt(n, 10); return (n < 10 ? '0' : '') + n; }
 
   /* ------------------------------------------------------------
      时钟页：国家/城市清单（work = 当地时间工作时段）
@@ -505,10 +507,198 @@
     });
   }
 
+  /* ============================================================
+     在线翻译（公共免费接口 · 无密钥）
+     - 自动检测源语言；长文本按 500 字符上限自动分段
+     - 本地外贸短语表优先，未命中才联网；失败如实提示，不编造
+     ============================================================ */
+  var TR_API = 'https://api.mymemory.translated.net/get';
+  var TR_MAX = 500;                 /* 接口单次字符上限 */
+  var TR_LIMIT = 5000;              /* 客户端软上限，避免过长等待 */
+  var TR_LANG = {
+    autodetect: '自动检测', 'zh-CN': '中文（简体）', en: '英语', fr: '法语', de: '德语',
+    es: '西班牙语', it: '意大利语', pt: '葡萄牙语', ja: '日语', ko: '韩语',
+    ru: '俄语', ar: '阿拉伯语', nl: '荷兰语'
+  };
+  /* 本地外贸常用短句：命中即本地返回，不联网 */
+  var TR_LOCAL = [
+    { 'zh-CN': '请提供报价单和样品。', en: 'Please send us your quotation and samples.', fr: 'Veuillez nous envoyer votre devis et vos échantillons.', de: 'Bitte senden Sie uns Ihr Angebot und Ihre Muster.', es: 'Por favor, envíenos su presupuesto y muestras.' },
+    { 'zh-CN': '请问什么时候可以发货？', en: 'When can you ship the goods?', fr: 'Quand pouvez-vous expédier la marchandise ?', de: 'Wann können Sie die Ware versenden?', es: '¿Cuándo puede enviar la mercancía?' },
+    { 'zh-CN': '尾款什么时候可以安排？', en: 'When can the balance be arranged?', fr: 'Quand le solde peut-il être réglé ?', de: 'Wann kann die Restzahlung erfolgen?', es: '¿Cuándo se puede pagar el saldo?' },
+    { 'zh-CN': '请确认订单。', en: 'Please confirm the order.', fr: 'Veuillez confirmer la commande.', de: 'Bitte bestätigen Sie die Bestellung.', es: 'Por favor, confirme el pedido.' },
+    { 'zh-CN': '样品已寄出。', en: 'The samples have been sent.', fr: 'Les échantillons ont été envoyés.', de: 'Die Muster wurden versendet.', es: 'Las muestras han sido enviadas.' },
+    { 'zh-CN': '请发送报价。', en: 'Please send us your quotation.', fr: 'Veuillez nous envoyer votre devis.', de: 'Bitte senden Sie uns Ihr Angebot.', es: 'Por favor, envíenos su presupuesto.' },
+    { 'zh-CN': '能否确认交货日期？', en: 'Could you please confirm the delivery date?', fr: 'Pouvez-vous confirmer la date de livraison ?', de: 'Können Sie den Liefertermin bestätigen?', es: '¿Podría confirmar la fecha de entrega?' },
+    { 'zh-CN': '谢谢，期待您的回复。', en: 'Thank you, looking forward to your reply.', fr: 'Merci, dans l’attente de votre réponse.', de: 'Vielen Dank, ich freue mich auf Ihre Antwort.', es: 'Gracias, espero su respuesta.' }
+  ];
+  var trSeq = 0;          /* 防竞态：输入变化后旧结果作废 */
+  var trDetected = '';    /* 最近一次检测到的源语言 */
+
+  function trNorm(s) { return String(s || '').trim().replace(/[\s。.!?！？，,；;]+$/g, '').toLowerCase(); }
+
+  function trLocalLookup(text, from, to) {
+    var key = trNorm(text);
+    if (!key) return null;
+    var langs = Object.keys(TR_LANG).filter(function (l) { return l !== 'autodetect'; });
+    for (var i = 0; i < TR_LOCAL.length; i++) {
+      var row = TR_LOCAL[i];
+      var hit = null;
+      if (from === 'autodetect' || from === 'zh-CN') {
+        if (trNorm(row['zh-CN']) === key) hit = 'zh-CN';
+      }
+      if (!hit && (from === 'autodetect' || langs.indexOf(from) >= 0)) {
+        var scan = from === 'autodetect' ? langs.filter(function (l) { return l !== 'zh-CN'; }) : [from];
+        for (var j = 0; j < scan.length; j++) { if (trNorm(row[scan[j]]) === key) { hit = scan[j]; break; } }
+      }
+      if (hit && row[to]) return { text: row[to], from: hit, local: true };
+    }
+    return null;
+  }
+
+  /* 按句读边界切分，每段不超过 TR_MAX 字符 */
+  function trSplit(text) {
+    var clean = String(text).replace(/\r\n?/g, '\n');
+    var parts = [], buf = '';
+    var breaks = /[。！？!?；;\n]/;
+    for (var i = 0; i < clean.length; i++) {
+      buf += clean.charAt(i);
+      var atLimit = buf.length >= TR_MAX;
+      if (atLimit || (breaks.test(clean.charAt(i)) && buf.length >= TR_MAX * 0.55)) {
+        parts.push(buf);
+        buf = '';
+      }
+    }
+    if (buf.trim()) parts.push(buf);
+    if (!parts.length && clean) parts = [clean];
+    return parts.map(function (p) { return p.trim(); }).filter(Boolean);
+  }
+
+  function trFetchOnce(text, from, to) {
+    var langpair = (from === 'autodetect' ? 'autodetect' : from) + '|' + to;
+    var url = TR_API + '?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(langpair);
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var opts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      clearTimeout(timer);
+      if (d.responseStatus !== 200) throw new Error(d.responseDetails || ('接口状态 ' + d.responseStatus));
+      var t = d.responseData && d.responseData.translatedText;
+      if (typeof t !== 'string' || !t) throw new Error('接口未返回译文');
+      var detected = (d.responseData.detectedLanguage || '').trim();
+      return { text: t, detected: detected };
+    }).catch(function (e) {
+      clearTimeout(timer);
+      throw e;
+    });
+  }
+
+  function trFetch(text, from, to) {
+    return trFetchOnce(text, from, to).catch(function () {
+      return trFetchOnce(text, from, to);   /* 网络抖动重试一次 */
+    });
+  }
+
+  function trDetectLabel(code) {
+    if (!code) return '';
+    if (TR_LANG[code]) return TR_LANG[code];
+    var base = code.split('-')[0].toLowerCase();
+    if (TR_LANG[base]) return TR_LANG[base];
+    if (base === 'zh') return '中文';
+    return code;
+  }
+
+  function trSetStatus(msg, kind) {
+    var el = $('#trStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'tr-status' + (kind ? ' ' + kind : '');
+  }
+
+  function trShow(text, note) {
+    var out = $('#trOutput');
+    if (!out) return;
+    out.innerHTML = '';
+    var pre = document.createElement('div');
+    pre.textContent = text;
+    out.appendChild(pre);
+    trSetStatus(note || '', note && note.indexOf('失败') >= 0 ? 'error' : 'ok');
+  }
+
+  function trTranslate() {
+    var input = $('#trInput');
+    if (!input) return;
+    var raw = input.value;
+    var text = raw.trim();
+    var from = $('#trSource').value, to = $('#trTarget').value;
+    var mySeq = ++trSeq;
+    if (!text) {
+      $('#trOutput').innerHTML = '<div class="tr-placeholder">翻译结果会显示在这里</div>';
+      $('#trDetect').textContent = '';
+      trSetStatus('');
+      return;
+    }
+    if (text.length > TR_LIMIT) {
+      trShow('', '文本过长（' + text.length + ' 字符），请先精简到 ' + TR_LIMIT + ' 字符以内');
+      return;
+    }
+    if (from === to) {
+      trShow(text, '源语言与目标语言相同，已原文显示');
+      return;
+    }
+
+    /* 1) 本地短语表优先 */
+    var local = trLocalLookup(text, from, to);
+    if (local) {
+      trDetected = local.from;
+      $('#trDetect').textContent = '本地短语表命中 · 源语言：' + trDetectLabel(local.from);
+      trShow(local.text, '本地短语表 · 未联网');
+      return;
+    }
+
+    /* 2) 在线接口分段翻译 */
+    var segs = trSplit(text);
+    var results = [], detected = '';
+    $('#trDetect').textContent = '自动翻译中…';
+    trSetStatus('自动翻译中 · 0 / ' + segs.length + ' 段');
+
+    var chain = Promise.resolve();
+    segs.forEach(function (seg, idx) {
+      chain = chain.then(function () {
+        if (mySeq !== trSeq) return;
+        return trFetch(seg, from, to).then(function (r) {
+          results.push(r.text);
+          if (r.detected) detected = r.detected;
+          trSetStatus('翻译中 · ' + (idx + 1) + ' / ' + segs.length + ' 段');
+        });
+      });
+    });
+
+    chain.then(function () {
+      if (mySeq !== trSeq) return;
+      var out = results.join('');
+      trDetected = detected;
+      $('#trDetect').textContent = from === 'autodetect'
+        ? '检测到源语言：' + (trDetectLabel(detected) || '未知')
+        : '源语言：' + trDetectLabel(from);
+      var same = trNorm(out) === trNorm(text);
+      trShow(out, same
+        ? '接口原样返回，该短句可能无对应译文（未编造结果）'
+        : '翻译完成' + (segs.length > 1 ? ' · 已合并 ' + segs.length + ' 段' : ''));
+    }).catch(function (e) {
+      if (mySeq !== trSeq) return;
+      $('#trDetect').textContent = '';
+      trShow('', '翻译失败：' + (e && e.name === 'AbortError' ? '请求超时' : ((e && e.message) || '网络不可用')) + ' · 请检查网络后重试');
+    });
+  }
+
   /* ---------------- 页面切换 ---------------- */
   var PAGE_META = {
     timezone: { title: '全球市场时钟', sub: '具体国家 · 工作时间 · 北京时间换算' },
-    code:     { title: '区号查国家',   sub: '输入国际区号 → 国家/地区 · 当地时间与可联系窗口' }
+    code:     { title: '区号查国家',   sub: '输入国际区号 → 国家/地区 · 当地时间与可联系窗口' },
+    translate:{ title: '在线翻译',     sub: '双栏对照 · 自动检测 · 中英法德西等多语言互译' }
   };
 
   function gotoPage(page) {
@@ -525,6 +715,12 @@
       if (s) s.textContent = m.sub;
     }
     if (page === 'code' && $('#codeInput')) setTimeout(function () { $('#codeInput').focus(); }, 0);
+    if (page === 'translate') {
+      var ss = $('#trSource'), tt = $('#trTarget');
+      if (ss && $('#trSourceLabel')) $('#trSourceLabel').textContent = TR_LANG[ss.value] || ss.value;
+      if (tt && $('#trTargetLabel')) $('#trTargetLabel').textContent = TR_LANG[tt.value] || tt.value;
+      if ($('#trInput')) setTimeout(function () { $('#trInput').focus(); }, 0);
+    }
     var sidebar = $('#sidebar'), scrim = $('#scrim');
     if (sidebar) sidebar.classList.remove('open');
     if (scrim) scrim.classList.remove('show');
@@ -608,6 +804,100 @@
       b.addEventListener('click', function () {
         if (input) input.value = b.getAttribute('data-code') || '';
         renderCodeResults(input ? input.value : '');
+      });
+    });
+
+    /* 在线翻译事件：输入即译，无需点按钮 */
+    var trInput = $('#trInput'), trSource = $('#trSource'), trTarget = $('#trTarget');
+    var trTimer = null;
+    function trSchedule(delay) {
+      if (trTimer) clearTimeout(trTimer);
+      trSeq++;   /* 作废进行中的翻译，避免旧结果覆盖 */
+      var text = trInput ? trInput.value.trim() : '';
+      if (!text) {
+        trSetStatus('');
+        if ($('#trOutput')) $('#trOutput').innerHTML = '<div class="tr-placeholder">翻译结果会显示在这里</div>';
+        return;
+      }
+      trSetStatus('等待输入…');
+      trTimer = setTimeout(function () { trTimer = null; trTranslate(); }, delay == null ? 700 : delay);
+    }
+    function trSyncCount() {
+      if (!trInput || !$('#trCount')) return;
+      var n = trInput.value.length;
+      $('#trCount').textContent = n + ' / ' + TR_LIMIT;
+      $('#trCount').classList.toggle('over', n > TR_LIMIT);
+    }
+    if (trInput) {
+      trInput.addEventListener('input', function () { trSyncCount(); trSchedule(700); });
+      trInput.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); if (trTimer) { clearTimeout(trTimer); trTimer = null; } trTranslate(); }
+      });
+    }
+    if (trSource) trSource.addEventListener('change', function () {
+      if ($('#trSourceLabel')) $('#trSourceLabel').textContent = TR_LANG[trSource.value] || trSource.value;
+      trSchedule(120);
+    });
+    if (trTarget) trTarget.addEventListener('change', function () {
+      if ($('#trTargetLabel')) $('#trTargetLabel').textContent = TR_LANG[trTarget.value] || trTarget.value;
+      trSchedule(120);
+    });
+    if ($('#trClear')) $('#trClear').addEventListener('click', function () {
+      if (trTimer) { clearTimeout(trTimer); trTimer = null; }
+      if (trInput) { trInput.value = ''; trInput.focus(); }
+      trSeq++;
+      trSyncCount();
+      if ($('#trOutput')) $('#trOutput').innerHTML = '<div class="tr-placeholder">翻译结果会显示在这里</div>';
+      if ($('#trDetect')) $('#trDetect').textContent = '';
+      trSetStatus('');
+    });
+    if ($('#trSwap')) $('#trSwap').addEventListener('click', function () {
+      if (!trSource || !trTarget) return;
+      var a = trSource.value, b = trTarget.value;
+      trSource.value = (a === 'autodetect' && trDetected) ? trDetected : b;
+      trTarget.value = (a === 'autodetect' && trDetected) ? 'zh-CN' : a;
+      if ($('#trSourceLabel')) $('#trSourceLabel').textContent = TR_LANG[trSource.value] || trSource.value;
+      if ($('#trTargetLabel')) $('#trTargetLabel').textContent = TR_LANG[trTarget.value] || trTarget.value;
+      trSchedule(120);
+    });
+    if ($('#trCopy')) $('#trCopy').addEventListener('click', function () {
+      var out = $('#trOutput');
+      if (!out) return;
+      var t = out.textContent.trim();
+      if (!t || out.querySelector('.tr-placeholder')) { trSetStatus('暂无译文可复制', 'error'); return; }
+      var done = function () { trSetStatus('已复制到剪贴板', 'ok'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done).catch(function () {
+          var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+          ta.select(); try { document.execCommand('copy'); done(); } catch (e) { trSetStatus('复制失败，请手动选择文本', 'error'); }
+          document.body.removeChild(ta);
+        });
+      } else {
+        var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand('copy'); done(); } catch (e) { trSetStatus('复制失败，请手动选择文本', 'error'); }
+        document.body.removeChild(ta);
+      }
+    });
+    if ($('#trSpeak')) $('#trSpeak').addEventListener('click', function () {
+      var out = $('#trOutput');
+      if (!out || !('speechSynthesis' in window)) { trSetStatus('当前浏览器不支持朗读', 'error'); return; }
+      var t = out.textContent.trim();
+      if (!t || out.querySelector('.tr-placeholder')) { trSetStatus('暂无译文可朗读', 'error'); return; }
+      try {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = trTarget ? trTarget.value : 'zh-CN';
+        speechSynthesis.speak(u);
+        trSetStatus('正在朗读', 'ok');
+      } catch (e) { trSetStatus('朗读失败', 'error'); }
+    });
+    document.querySelectorAll('.tr-chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!trInput) return;
+        if (trTimer) { clearTimeout(trTimer); trTimer = null; }
+        trInput.value = b.getAttribute('data-text') || '';
+        trSyncCount();
+        trTranslate();
       });
     });
 
