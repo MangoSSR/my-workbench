@@ -23,9 +23,12 @@
 
     <nav class="nav" aria-label="主导航">
       <div class="nav-group">
-        <div class="nav-label">时钟</div>
+        <div class="nav-label">工具</div>
         <button class="nav-item active" data-page="timezone">
           <svg class="ico"><use href="#i-globe"/></svg><span>全球市场时钟</span>
+        </button>
+        <button class="nav-item" data-page="code">
+          <svg class="ico"><use href="#i-search"/></svg><span>区号查国家</span>
         </button>
       </div>
     </nav>
@@ -111,6 +114,42 @@
           </div>
         </div>
       </section>
+
+      <!-- ========== 区号查国家 ========== -->
+      <section class="page" id="page-code">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">区号查国家</h1>
+            <p class="page-desc">输入国际电话区号 → 即时定位国家/地区 · 显示当地时间与可联系窗口 · 纯本地查询</p>
+          </div>
+        </div>
+
+        <div class="code-search-panel">
+          <div class="code-search-row">
+            <span class="code-plus">+</span>
+            <input id="codeInput" class="code-input" type="text" inputmode="numeric" autocomplete="off"
+                   placeholder="输入区号，如 44、+44、0044、971，或直接输入国家名" aria-label="输入国际电话区号">
+            <button id="codeClear" class="code-clear" type="button" aria-label="清空输入">清空</button>
+          </div>
+          <div class="code-quick">
+            <span>常用：</span>
+            <button class="quick-chip" data-code="86">中国 +86</button>
+            <button class="quick-chip" data-code="44">英国 +44</button>
+            <button class="quick-chip" data-code="49">德国 +49</button>
+            <button class="quick-chip" data-code="33">法国 +33</button>
+            <button class="quick-chip" data-code="34">西班牙 +34</button>
+            <button class="quick-chip" data-code="1">美国/加拿大 +1</button>
+            <button class="quick-chip" data-code="971">阿联酋 +971</button>
+            <button class="quick-chip" data-code="81">日本 +81</button>
+          </div>
+        </div>
+
+        <div class="code-result-head">
+          <h2>查询结果</h2>
+          <span id="codeResultNote" class="head-note">支持 1–4 位区号 · 共享区号会列出全部国家/地区</span>
+        </div>
+        <div id="codeResults" class="code-results"></div>
+      </section>
     </main>
   </div>
 </div>
@@ -122,6 +161,7 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
 </svg>
 
 <script src="app.js"></script>

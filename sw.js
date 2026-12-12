@@ -1,5 +1,5 @@
-/* 李颖的世界时钟 · PWA 离线缓存（精简版 v2） */
-var CACHE_NAME = 'liying-worldclock-v2';
+/* 李颖的世界时钟 · PWA 离线缓存（v2.1 新增区号查询） */
+var CACHE_NAME = 'liying-worldclock-v3';
 var CACHE_ASSETS = [
   './',
   './index.html',
